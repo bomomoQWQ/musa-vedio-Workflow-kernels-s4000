@@ -1,6 +1,6 @@
 # MiniMax-H3 on MTT S4000 / MUSA
 
-H3 这一部分：**8 分镜纯背景成片 + 算子优化**。与 `../kernels/` 的 VSR 部分同源（都是 MUSA + TileLang +
+H3 这一部分：**8 分镜纯背景成片 + 算子优化**。与 [`../vsr/`](../vsr/README.md) 的 VSR 部分同源（都是 MUSA + TileLang +
 MUSA patch），但模型与 kernel 完全不同，单独成册。
 
 ## 成片与耗时
