@@ -1,6 +1,8 @@
 # musa-vsr-kernels-s4000
 
-**Kandinsky VSR 2.0 (2× 超分) 在 MTT S4000 / MUSA 上的一整套算子与调优实践。**
+**MiniMax-H3 与 Kandinsky VSR 2.0 在 MTT S4000 / MUSA 上的一整套算子与调优实践。**
+
+两部分：`kernels/` 起是 **VSR 2× 超分**（本文件主体）；`h3/` 是 **MiniMax-H3 文生视频**（注意力 1.88×、QK 融合 4.6×、VAE BF16 3.73×）——见 [h3/README.md](h3/README.md)。
 
 把一条扩散超分管线从 **650.9 s/段 压到 347.8 s/段（1.87×）**，八段从 82 分钟降到 46 分钟。
 有效吞吐从 **14.6 TFLOPS 提到 27.2 TFLOPS**（同卡实测稠密 BF16 GEMM 峰值 80.71 TFLOPS 的 33.7%）。
@@ -78,7 +80,23 @@ docs/
   MSYS_MCU_NOTES.md             MSYS / MCU 安装与用法（26 页扫描件提取）
 results/
   *.json                        全部实测结果（消融、profile、A/B、峰值基准）
+h3/                            MiniMax-H3 部分（独立成册）
+  README.md                    H3 结果与用法
+  kernels/ patches/ runners/ bench/ docs/ results/
 ```
+
+### H3 部分（摘要）
+
+见 [h3/README.md](h3/README.md)。三个主要结果：
+
+| 项 | 结果 |
+|---|---|
+| 注意力 128×64 / Q-fragment / QY2 opt_layout=2 | **1.88×**（20.61 TFLOPS），forward 54.73 → 39.50 s |
+| QK RMSNorm+RoPE strict 融合 | QK 算子 **4.65×**，约省 0.70 s/forward |
+| VAE FP32 → BF16 | **3.73×**（104.5 → 28.0 s），峰值 6.09 vs 11.49 GiB |
+| pad/transpose 消除 | 逐位一致，省 0.27–0.29 s/forward |
+| W6A8 融合 GEMM | 正确但慢 5×；显存 38.54 → 15.06 GB |
+
 
 ---
 
@@ -175,6 +193,18 @@ python runners/vsr_h3_v5.py \
 ```
 
 `--baseline` 可一键退回全关（等价原始生产脚本）。`--selfcheck` 在 0 GPU 秒下验证开关接线。
+
+### H3
+
+```bash
+python h3/runners/h3_turbo_test.py \
+  --lora minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16.safetensors \
+  --lora-format merged --attn-patch opt --fix-fc1-only \
+  --height 544 --width 960 --frames 124 --num-inference-steps 5 \
+  --seed 42 --tag final13_960 --outdir out/h3_final
+```
+
+`--attn-patch optqk` 可叠加 QK strict 融合。详见 [h3/README.md](h3/README.md)。
 
 ### 消融
 

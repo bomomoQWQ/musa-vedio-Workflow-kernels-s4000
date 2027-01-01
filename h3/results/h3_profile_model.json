@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "time": "2026-12-29 18:40:51",
+    "gpu": "MTT S4000",
+    "torch": "2.11.0.post1",
+    "torch_musa": "2.11.0.post1+b431668",
+    "seq": {
+      "S": 19325,
+      "S_pad": 19328,
+      "video": 18870,
+      "audio": 414,
+      "text": 41
+    },
+    "gpu_used_before_gib": 3.7102890014648438,
+    "gpu_used_after_gib": 46.23616027832031
+  },
+  "latents_saved": {
+    "exists": true,
+    "shape": [
+      1,
+      24,
+      37,
+      60,
+      34
+    ],
+    "dtype": "torch.float32",
+    "finite_ratio": 0.0,
+    "all_nan": true,
+    "absmax": 0.0
+  },
+  "model": {
+    "total_ms": 61191.32971763611,
+    "warmup_s": 84.5164749622345,
+    "instrumented_s": 61.19132971763611,
+    "n_blocks": 50,
+    "warmup_checks": {
+      "elapsed_s": 84.5164749622345,
+      "blocks_checked": 50,
+      "blocks_finite": 48,
+      "first_bad_block": "transformer_blocks.48",
+      "bad_blocks": [
+        "transformer_blocks.48",
+        "transformer_blocks.49"
+      ],
+      "out_finite": {
+        "sample": false,
+        "audio_sample": false
+      }
+    },
+    "param_nonfinite": [],
+    "raw_ms": {
+      "rope.cos_sin": 0.6614948511123657,
+      "proj_in": 1.876957654953003,
+      "audio_proj_in": 0.08917713910341263,
+      "context_embedder": 0.18016457557678223,
+      "attn.kernel": 49549.14373601973,
+      "refiner.total": 4.306031703948975,
+      "time_embedder": 0.09343542903661728,
+      "adaln.linear": 5.163078851997852,
+      "adaln": 6.770365759730339,
+      "norm.block": 71.64724087715149,
+      "gemm.qkv": 2862.185401916504,
+      "norm.qk": 291.45809960365295,
+      "rope.qk": 614.4876842498779,
+      "gemm.out": 898.3664646148682,
+      "attn.total": 54562.64343261719,
+      "gemm.mlp_up": 3805.49715423584,
+      "gemm.mlp_down": 1966.5840950012207,
+      "ff.total": 6012.741226196289,
+      "block.total": 61168.0322265625,
+      "norm_out.total": 3.68660569190979,
+      "proj_out": 2.3659613132476807,
+      "audio_proj_out": 0.9671657085418701
+    },
+    "split_ms": {
+      "attention total (attn module)": 54562.64343261719,
+      "  attention kernel (TileLang)": 49549.14373601973,
+      "  attention qkv GEMM (3x)": 2862.185401916504,
+      "  attention out GEMM": 898.3664646148682,
+      "  attention q/k RMSNorm": 291.45809960365295,
+      "  attention RoPE (q+k)": 614.4876842498779,
+      "  attention other (pad/transpose/etc)": 347.002046212554,
+      "MLP total (ff)": 6012.741226196289,
+      "  MLP up GEMM (2*ffn)": 3805.49715423584,
+      "  MLP down GEMM": 1966.5840950012207,
+      "  MLP SwiGLU (silu*chunk)": 240.65997695922852,
+      "block RMSNorm (norm1+norm2)": 71.64724087715149,
+      "block AdaLN projection": 6.770365759730339,
+      "block other (mod/residual/index_select)": 514.2299611121416,
+      "top-level proj_in/context/refiner/norm_out/heads": 14.226994067430496,
+      "top-level other (scatter/rope cos-sin/time embed)": 9.070497006177902,
+      "GEMM total (qkv+out+mlp)": 9532.633115768433,
+      "block total": 61168.0322265625
+    },
+    "components_ms": {
+      "attn_total": 54562.64343261719,
+      "attn_kernel": 49549.14373601973,
+      "qkv": 2862.185401916504,
+      "out": 898.3664646148682,
+      "mlp_up": 3805.49715423584,
+      "mlp_down": 1966.5840950012207,
+      "ff_total": 6012.741226196289,
+      "mlp_act": 240.65997695922852,
+      "norm_qk": 291.45809960365295,
+      "rope_qk": 614.4876842498779,
+      "norm_block": 71.64724087715149,
+      "adaln": 6.770365759730339,
+      "block_other": 514.2299611121416,
+      "attn_other": 347.002046212554,
+      "top_measured": 14.226994067430496,
+      "top_other": 9.070497006177902,
+      "gemm_total": 9532.633115768433,
+      "block_total": 61168.0322265625
+    },
+    "share_pct": {
+      "attention_total": 89.1672785742578,
+      "attention_kernel": 80.97412487138524,
+      "gemm_total": 15.578404914154053,
+      "qkv": 4.6774361909177244,
+      "out": 1.4681270512674407,
+      "mlp_up": 6.21901366058899,
+      "mlp_down": 3.2138280113798974,
+      "mlp_act": 0.3932909745052775,
+      "norm_qk": 0.4763062037523448,
+      "rope_qk": 1.0042071108527895,
+      "norm_block": 0.1170872429276559,
+      "adaln": 0.011064256637291272,
+      "block_other": 0.8403640899536362,
+      "attn_other": 0.5670771460822556,
+      "top_measured": 0.023250016191967305,
+      "top_other": 0.014823173557484682
+    },
+    "flops": {
+      "qkv": 223407636480000.0,
+      "out": 74469212160000.0,
+      "mlp_up": 297876848640000.0,
+      "mlp_down": 148938424320000.0,
+      "attention": 535552222822400.0
+    },
+    "tflops": {
+      "qkv": 78.05491437780636,
+      "out": 82.89402498113633,
+      "mlp_up": 78.27540964219034,
+      "mlp_down": 75.73458195791396,
+      "attention": 10.808506110128409
+    },
+    "memory_bytes": {
+      "gemm_min": {
+        "qkv": 63506150400,
+        "out": 28094796800,
+        "mlp_up": 81211827200,
+        "mlp_down": 45800473600
+      },
+      "attn_min": 55417241600,
+      "attn_kv_reread_64": 8368003481600,
+      "weights_total": 40222861058,
+      "gemm_total": 218613248000,
+      "gemm_eff_gib_s": 21.358154719667905,
+      "attn_eff_gib_s": 1.041618971257442
+    },
+    "per_layer": {
+      "block.total": {
+        "min_ms": 1209.198486328125,
+        "median_ms": 1221.884521484375,
+        "max_ms": 1247.948974609375,
+        "n": 50
+      },
+      "attn.total": {
+        "min_ms": 1081.05126953125,
+        "median_ms": 1091.0130615234375,
+        "max_ms": 1110.4267578125,
+        "n": 50
+      },
+      "ff.total": {
+        "min_ms": 110.92280578613281,
+        "median_ms": 119.35602569580078,
+        "max_ms": 126.97227478027344,
+        "n": 50
+      }
+    },
+    "seq": {
+      "video_rows": 18870,
+      "audio_rows": 414,
+      "text_tokens": 41,
+      "S": 19325,
+      "S_pad": 19328,
+      "latent_frames": 37,
+      "latent_h": 60,
+      "latent_w": 34
+    }
+  }
+}

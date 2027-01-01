@@ -1,0 +1,42 @@
+[
+  {
+    "id": "01_ignite",
+    "seed": 101,
+    "prompt": "Cinematic, ultra detailed, dark deep space, fine soft light, slow motion. Deep black space, a single brilliant golden star ignites at the center, a soft red and gold nebula blooms around it, tiny gold dust, slow push-in, cinematic. No text, no letters, no glyphs, no Chinese characters, no people, no logo, no watermark."
+  },
+  {
+    "id": "02_ring",
+    "seed": 202,
+    "prompt": "Wide cinematic shot of a complete golden astronomical instrument floating in deep black space, centered, smooth blank red lacquer rings and brushed gold bands, glowing jade beads, ruby gems, countless tiny gold stars, faint blue nebula, slow orbital camera. Clean unmarked surfaces. No text, no letters, no glyphs, no Chinese characters, no people, no logo, no watermark."
+  },
+  {
+    "id": "03_galaxy",
+    "seed": 303,
+    "prompt": "Cinematic, ultra detailed, high quality, dark space, soft light. Vast deep blue and black nebula, a river of tiny gold stars flowing across the sky, thin red and gold light ribbons, soft gold dust, slow panoramic camera, cinematic. No text, no letters, no glyphs, no Chinese characters, no people, no logo, no watermark."
+  },
+  {
+    "id": "04_silk",
+    "seed": 404,
+    "prompt": "Cinematic, ultra detailed, high quality, dark deep space, fine soft light, slow motion. Elegant red silk ribbons flowing around a polished gold ring against deep black space, glowing gold particles, soft rim light, slow elegant rotation, cinematic. Blank silk, no text, no letters, no glyphs, no Chinese characters, no people, no logo, no watermark."
+  },
+  {
+    "id": "05_jade",
+    "seed": 505,
+    "prompt": "Cinematic, ultra detailed, soft light, space. A large luminous jade-green jade disc floating in deep black space, delicate gold constellation lines, ruby red beads, faint blue nebula, golden stardust, slow rotation, cinematic. Blank polished jade, no text, no letters, no glyphs, no Chinese characters, no people, no logo, no watermark."
+  },
+  {
+    "id": "06_golddust",
+    "seed": 606,
+    "prompt": "Cinematic, ultra detailed, high quality, dark deep space, soft light, gold dust, slow motion. A vast spiral galaxy made of glowing golden dust, a brilliant red-gold core, deep black space, drifting gold particles, slow majestic rotation, cinematic. No text, no letters, no glyphs, no Chinese characters, no people, no logo, no watermark."
+  },
+  {
+    "id": "07_fourclouds",
+    "seed": 707,
+    "prompt": "Cinematic, ultra detailed, high quality, dark space, soft light. Four luminous clouds of jade green, ruby red, warm gold and deep blue nebula circling a bright central star in black space, drifting gold dust, slow orbital motion, cinematic. No text, no letters, no glyphs, no Chinese characters, no people, no logo, no watermark."
+  },
+  {
+    "id": "08_together",
+    "seed": 808,
+    "prompt": "Cinematic, ultra detailed, dark space, soft light. A bright central golden star surrounded by concentric smooth red lacquer and gold rings, many tiny gold stars, deep black space, blue nebula, slow zoom out, cinematic. Clean unmarked surfaces. No text, no letters, no glyphs, no Chinese characters, no people, no logo, no watermark."
+  }
+]
