@@ -37,8 +37,6 @@ VSR 2× 超分这部分。和 [`../h3/`](../h3/README.md) 是同一套硬件和�
 
 ---
 
----
-
 ## 仓库内容
 
 ```
@@ -124,9 +122,6 @@ legacy 生产 kernel 是 0%（实测 1.014×）。两者叠加才是 1.97×。
 
 ---
 
-
----
-
 ## 试过但没用的（别再浪费 GPU 时间）
 
 | 方向 | 结论 |
@@ -145,8 +140,6 @@ legacy 生产 kernel 是 0%（实测 1.014×）。两者叠加才是 1.97×。
 | 显存驻留压力假说 | 驻留比 **0.995**（多占 10 GiB 速度不变） |
 | 潜空间 Hann 融合后单次解码 | **ρ = 5.16%**，PSNR 最好 31.5 dB，门槛 45 dB → 判死 |
 | RMSNorm 沿 T 分块 | 位级精确已证，但**纯显存收益、0 秒** |
-
----
 
 ---
 
@@ -176,7 +169,6 @@ python vsr/runners/vsr_h3_v5.py \
 
 `--baseline` 可一键退回全关（等价原始生产脚本）。`--selfcheck` 在 0 GPU 秒下验证开关接线。
 
-
 ---
 
 ### 消融
@@ -191,7 +183,6 @@ python vsr/bench/bench_flags.py --heads 28 --iters 3
 # VAE channels_last_3d
 python vsr/bench/bench_vae_cl3d.py
 ```
-
 
 ---
 
