@@ -1,0 +1,83 @@
+[
+  {
+    "variant": "base",
+    "flags": [],
+    "threads": 512,
+    "build_s": 92.3,
+    "seconds": 0.1753,
+    "tflops": 2.87
+  },
+  {
+    "variant": "sched",
+    "flags": [
+      "-mllvm --mtgpu-enable-postra-sched",
+      "-mllvm --mtgpu-enable-max-ilp-scheduling-strategy"
+    ],
+    "threads": 512,
+    "build_s": 92.4,
+    "seconds": 0.1751,
+    "tflops": 2.87
+  },
+  {
+    "variant": "fence",
+    "flags": [
+      "-mllvm --FenceSetting=mixed"
+    ],
+    "threads": 512,
+    "build_s": 92.8,
+    "seconds": 0.1739,
+    "tflops": 2.89
+  },
+  {
+    "variant": "sched+fence",
+    "flags": [
+      "-mllvm --mtgpu-enable-postra-sched",
+      "-mllvm --mtgpu-enable-max-ilp-scheduling-strategy",
+      "-mllvm --FenceSetting=mixed"
+    ],
+    "threads": 512,
+    "build_s": 93.1,
+    "seconds": 0.1745,
+    "tflops": 2.88
+  },
+  {
+    "variant": "all7",
+    "flags": [
+      "-mllvm --mtgpu-enable-postra-sched",
+      "-mllvm --mtgpu-enable-max-ilp-scheduling-strategy",
+      "-mllvm --FenceSetting=mixed",
+      "-mllvm --mtgpu-load-store-opt",
+      "-mllvm --mtgpu-load-cluster-mutation",
+      "-mllvm --mtgpu-memory-sched-mutation",
+      "-mllvm --mtgpu-tiny-offset-hint"
+    ],
+    "threads": 512,
+    "build_s": 92.8,
+    "seconds": 0.1753,
+    "tflops": 2.87
+  },
+  {
+    "variant": "threads1024",
+    "flags": [],
+    "threads": 1024,
+    "build_s": 95.2,
+    "seconds": 0.1938,
+    "tflops": 2.59
+  },
+  {
+    "variant": "all7+threads1024",
+    "flags": [
+      "-mllvm --mtgpu-enable-postra-sched",
+      "-mllvm --mtgpu-enable-max-ilp-scheduling-strategy",
+      "-mllvm --FenceSetting=mixed",
+      "-mllvm --mtgpu-load-store-opt",
+      "-mllvm --mtgpu-load-cluster-mutation",
+      "-mllvm --mtgpu-memory-sched-mutation",
+      "-mllvm --mtgpu-tiny-offset-hint"
+    ],
+    "threads": 1024,
+    "build_s": 95.3,
+    "seconds": 0.2002,
+    "tflops": 2.51
+  }
+]

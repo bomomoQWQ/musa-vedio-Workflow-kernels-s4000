@@ -1,0 +1,67 @@
+{
+  "device": {
+    "device_name": "MTT S4000",
+    "total_gib": 47.9,
+    "torch": "2.11.0.post1"
+  },
+  "runs": [
+    {
+      "shape": [
+        8192,
+        8192,
+        8192
+      ],
+      "dtype": "bfloat16",
+      "best_seconds": 0.0141,
+      "tflops": 78.01,
+      "gib_in": 0.25
+    },
+    {
+      "shape": [
+        36864,
+        1792,
+        7168
+      ],
+      "dtype": "bfloat16",
+      "best_seconds": 0.0126,
+      "tflops": 74.97,
+      "gib_in": 0.15
+    },
+    {
+      "shape": [
+        36864,
+        7168,
+        1792
+      ],
+      "dtype": "bfloat16",
+      "best_seconds": 0.0117,
+      "tflops": 80.71,
+      "gib_in": 0.52
+    },
+    {
+      "shape": [
+        36864,
+        1792,
+        1792
+      ],
+      "dtype": "bfloat16",
+      "best_seconds": 0.0032,
+      "tflops": 73.65,
+      "gib_in": 0.13
+    },
+    {
+      "shape": [
+        16384,
+        64,
+        16384
+      ],
+      "dtype": "bfloat16",
+      "best_seconds": 0.0015,
+      "tflops": 22.45,
+      "gib_in": 0.0
+    }
+  ],
+  "practical_peak_tflops": 80.71,
+  "ffn_tflops_mean": 77.84,
+  "verdict": "compare 'ffn_tflops_mean' with the 3.9 TFLOPS whole-forward number: if the FFN alone reaches ~X TFLOPS, then a 30.9 s forward is not GEMM-throughput-bound and the gap is in the sparse attention kernel."
+}

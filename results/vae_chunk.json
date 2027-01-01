@@ -1,0 +1,38 @@
+[
+  {
+    "chunk": 100000000,
+    "seconds": 17.703,
+    "peak_gib": 22.38,
+    "vs2e8_max_abs": 0.0
+  },
+  {
+    "chunk": 200000000,
+    "seconds": 17.905,
+    "peak_gib": 22.79,
+    "vs2e8_max_abs": 0.015625
+  },
+  {
+    "chunk": 300000000,
+    "seconds": 18.435,
+    "peak_gib": 22.79,
+    "vs2e8_max_abs": 0.015625
+  },
+  {
+    "chunk": 500000000,
+    "seconds": 17.632,
+    "peak_gib": 22.79,
+    "vs2e8_max_abs": 0.234375
+  },
+  {
+    "chunk": 800000000,
+    "seconds": 17.872,
+    "peak_gib": 22.79,
+    "vs2e8_max_abs": 0.234375
+  },
+  {
+    "chunk": 1500000000,
+    "seconds": 17.596,
+    "peak_gib": 22.79,
+    "vs2e8_max_abs": 0.234375
+  }
+]

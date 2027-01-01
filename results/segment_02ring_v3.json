@@ -1,0 +1,193 @@
+{
+  "model": "Kandinsky-6.0-VSR-2.0-distilled2steps",
+  "input": "out/h3_segments_v2_bf16/02_ring_video.mp4",
+  "output": "out/vsr_h3/02_ring_x2_v3.mp4",
+  "load_seconds": 0.77,
+  "generation_seconds": 473.34,
+  "input_frames": 93,
+  "output_frames": 90,
+  "output_size": [
+    1920,
+    1080
+  ],
+  "peak_memory_gb": 29.49,
+  "frames_dir": "out/vsr_h3/02_ring_x2_v3_frames",
+  "write_stats": {
+    "frames": 90,
+    "workers": 4,
+    "compress_level": null,
+    "wall_s": 15.797,
+    "encode_cpu_s": 61.799,
+    "parallel_efficiency": 3.91,
+    "flush_wait_s": 15.794,
+    "fps": 5.7,
+    "ms_per_frame": 175.52,
+    "mb_written": 123.56,
+    "errors": 0,
+    "out_dir": "out/vsr_h3/02_ring_x2_v3_frames",
+    "preview": {
+      "path": "out/vsr_h3/02_ring_x2_v3.mp4",
+      "frames": 90,
+      "convert_s": 0.291,
+      "write_s": 0.914,
+      "error": null
+    }
+  },
+  "script": "vsr_h3_bf16_v2 / r2 2026-12-30 (narrow scope: drop_upscaler + no_offload_hook)",
+  "tag": "",
+  "switches": {
+    "drop_upscaler": true,
+    "no_offload_hook": true
+  },
+  "baseline_equivalent": false,
+  "drop_upscaler": {
+    "keep_scales": [
+      2
+    ],
+    "bank_scales": [
+      2,
+      4
+    ],
+    "params_before": 3654021952,
+    "params_after": 762760768,
+    "params_dropped": 2891261184,
+    "bytes_before": 7308043904,
+    "bytes_after": 1525521536,
+    "bytes_saved": 5782522368,
+    "gib_saved": 5.3854,
+    "dropped": [
+      {
+        "model": 1,
+        "name": "<entire model scale=4>",
+        "params": 1445630592
+      },
+      {
+        "model": 0,
+        "name": "pre_blocks",
+        "params": 1135165440
+      },
+      {
+        "model": 0,
+        "name": "mid_blocks",
+        "params": 201224192
+      },
+      {
+        "model": 0,
+        "name": "post_blocks",
+        "params": 50542592
+      },
+      {
+        "model": 0,
+        "name": "upsample_1",
+        "params": 41947136
+      },
+      {
+        "model": 0,
+        "name": "upsample_2",
+        "params": 10487808
+      },
+      {
+        "model": 0,
+        "name": "input_proj",
+        "params": 3540992
+      },
+      {
+        "model": 0,
+        "name": "mid_output_head",
+        "params": 1770560
+      },
+      {
+        "model": 0,
+        "name": "output_proj",
+        "params": 951872
+      }
+    ],
+    "removed_models": [
+      1
+    ],
+    "suspicious": [],
+    "dry_run": false,
+    "dtype": "bfloat16",
+    "module": "<workspace>/drop_unused_upscaler.py",
+    "probe": "auto",
+    "measured_bytes_before": 7308043904,
+    "measured_bytes_after": 1525521536,
+    "measured_gb_saved": 5.783
+  },
+  "offload_hook_installed": false,
+  "hook": null,
+  "memory": {
+    "peak_gib": 29.488,
+    "peak_bytes": 31662588416,
+    "resident_peak_gib": 7.309,
+    "baseline_peak_gib_reference": 25.43,
+    "expected_peak_gib": 20.045
+  },
+  "model_bytes": {
+    "transformer": 2834583808,
+    "vae": 3477756486,
+    "latent_upscaler_before": 7308043904,
+    "latent_upscaler_after": 1525521536
+  },
+  "stages": [
+    {
+      "name": "load(from_pretrained)",
+      "seconds": 0.848,
+      "allocated_gib": 0.0,
+      "peak_gib": 0.0,
+      "reserved_gib": 0.0
+    },
+    {
+      "name": "drop_upscaler",
+      "seconds": 0.216,
+      "allocated_gib": 0.0,
+      "peak_gib": 0.0,
+      "reserved_gib": 0.0
+    },
+    {
+      "name": "to_cuda",
+      "seconds": 4.402,
+      "allocated_gib": 7.309,
+      "peak_gib": 7.309,
+      "reserved_gib": 7.539
+    },
+    {
+      "name": "hook_install",
+      "seconds": 0.005,
+      "allocated_gib": 7.309,
+      "peak_gib": 7.309,
+      "reserved_gib": 7.539
+    },
+    {
+      "name": "read_video+pad",
+      "seconds": 0.124,
+      "allocated_gib": 7.309,
+      "peak_gib": 7.309,
+      "reserved_gib": 7.539
+    },
+    {
+      "name": "pipeline_call",
+      "seconds": 473.344,
+      "allocated_gib": 7.309,
+      "peak_gib": 29.488,
+      "reserved_gib": 45.221
+    },
+    {
+      "name": "write_outputs",
+      "seconds": 16.203,
+      "allocated_gib": 7.309,
+      "peak_gib": 29.488,
+      "reserved_gib": 45.221
+    }
+  ],
+  "conv_chunk_elements": 200000000,
+  "keep_scales": [
+    2
+  ],
+  "timing_extra": {
+    "to_cuda_seconds": 4.4,
+    "input_frames_padded": 93
+  },
+  "torch": "2.11.0.post1",
+  "diffusers": "0.42.0"
+}

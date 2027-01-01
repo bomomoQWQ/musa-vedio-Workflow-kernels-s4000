@@ -1,0 +1,186 @@
+{
+  "config": {
+    "modes": [
+      "full",
+      "full_first_ref"
+    ],
+    "full_variant": "v2",
+    "heads": 4,
+    "seq_len": 36864,
+    "dim": 64,
+    "block_M": 128,
+    "block_N": 64,
+    "warmup": 2,
+    "iters": 5,
+    "check_blocks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "check_head": 0,
+    "cycles_coef": 204800.0
+  },
+  "plan": [
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full",
+      "output": "attn"
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full_first_ref",
+      "output": "attn"
+    }
+  ],
+  "n_tiles": 239616,
+  "flops": 502511173632,
+  "results": [
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full",
+      "output": "attn",
+      "check": {
+        "status": "pass",
+        "samples": 4,
+        "detail": [
+          {
+            "qb": 0,
+            "finite": true,
+            "rel_l2": 0.002276364713907242,
+            "cos": 0.9999973773956299,
+            "max_abs": 0.0002662539482116699,
+            "ref_absmax": 0.08908921480178833,
+            "passed": true
+          },
+          {
+            "qb": 1,
+            "finite": true,
+            "rel_l2": 0.002285487251356244,
+            "cos": 0.9999974370002747,
+            "max_abs": 0.00019249692559242249,
+            "ref_absmax": 0.07032718509435654,
+            "passed": true
+          },
+          {
+            "qb": 2,
+            "finite": true,
+            "rel_l2": 0.002320241881534457,
+            "cos": 0.9999972581863403,
+            "max_abs": 0.00024162232875823975,
+            "ref_absmax": 0.07170724123716354,
+            "passed": true
+          },
+          {
+            "qb": 3,
+            "finite": true,
+            "rel_l2": 0.002297286642715335,
+            "cos": 0.9999973773956299,
+            "max_abs": 0.00025144219398498535,
+            "ref_absmax": 0.07739712297916412,
+            "passed": true
+          }
+        ],
+        "worst_rel_l2": 0.002320241881534457,
+        "worst_cos": 0.9999972581863403,
+        "tol_rel_l2": 0.02,
+        "tol_cos": 0.999,
+        "ref": "attn"
+      },
+      "status": "ok",
+      "seconds_median": 0.04449521563947201,
+      "seconds_min": 0.04441085737198591,
+      "seconds_max": 0.044729662127792835,
+      "iters": 5,
+      "tflops": 11.29360014127494,
+      "cycles_per_tile": 18134.164255693227,
+      "flops": 502511173632,
+      "n_tiles": 239616
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full_first_ref",
+      "output": "attn",
+      "check": {
+        "status": "pass",
+        "samples": 4,
+        "detail": [
+          {
+            "qb": 0,
+            "finite": true,
+            "rel_l2": 0.002294578356668353,
+            "cos": 0.9999973177909851,
+            "max_abs": 0.00022202730178833008,
+            "ref_absmax": 0.08908921480178833,
+            "passed": true
+          },
+          {
+            "qb": 1,
+            "finite": true,
+            "rel_l2": 0.002342442749068141,
+            "cos": 0.9999972581863403,
+            "max_abs": 0.0002138279378414154,
+            "ref_absmax": 0.07032718509435654,
+            "passed": true
+          },
+          {
+            "qb": 2,
+            "finite": true,
+            "rel_l2": 0.002368350513279438,
+            "cos": 0.9999971985816956,
+            "max_abs": 0.00024665892124176025,
+            "ref_absmax": 0.07170724123716354,
+            "passed": true
+          },
+          {
+            "qb": 3,
+            "finite": true,
+            "rel_l2": 0.002326964633539319,
+            "cos": 0.9999973773956299,
+            "max_abs": 0.00026977062225341797,
+            "ref_absmax": 0.07739712297916412,
+            "passed": true
+          }
+        ],
+        "worst_rel_l2": 0.002368350513279438,
+        "worst_cos": 0.9999971985816956,
+        "tol_rel_l2": 0.02,
+        "tol_cos": 0.999,
+        "ref": "attn"
+      },
+      "status": "ok",
+      "seconds_median": 0.02576776035130024,
+      "seconds_min": 0.025698792189359665,
+      "seconds_max": 0.025937775149941444,
+      "iters": 5,
+      "tflops": 19.501546381257125,
+      "cycles_per_tile": 10501.731298438603,
+      "flops": 502511173632,
+      "n_tiles": 239616
+    }
+  ]
+}

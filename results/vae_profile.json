@@ -1,0 +1,570 @@
+{
+  "meta": {
+    "torch": "2.11.0.post1",
+    "device": "musa",
+    "dtype": "bfloat16",
+    "model": "",
+    "weights": "auto",
+    "vae": {
+      "notes": [
+        "退到随机初始化（耗时/显存有效，数值判据无效）"
+      ],
+      "params": 1738878243,
+      "weight_gib_bf16": 3.2389131244271994,
+      "decoder_block_out_channels": [
+        16,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "latent_channels": 64,
+      "temporal_compression_ratio": 4,
+      "segment_frames": 16
+    },
+    "conv_chunk_elements": 200000000,
+    "segment_frames": 16,
+    "measured_per_tile_s": 20.333333333333332,
+    "cost_model": {
+      "per_tile": {
+        "tflop": 645.719962681344,
+        "tmac": 322.859981340672,
+        "traffic_gb": 1928.863125696,
+        "ops": 1164,
+        "conv_ops": 300,
+        "conv_launches_at_thr": 656,
+        "compute_floor_s_at_spec": 6.45719962681344,
+        "compute_floor_s_at_achievable": 8.845478940840328,
+        "memory_floor_s": 2.51154052825
+      },
+      "groups": {
+        "up1": {
+          "tflop": 281.332722696192,
+          "gb": 863.801966592,
+          "ops": 204
+        },
+        "up2": {
+          "tflop": 168.35219030016,
+          "gb": 258.575695872,
+          "ops": 216
+        },
+        "up3": {
+          "tflop": 85.400299241472,
+          "gb": 67.674046464,
+          "ops": 216
+        },
+        "up4": {
+          "tflop": 62.591330156544,
+          "gb": 32.080134144,
+          "ops": 198
+        },
+        "mid1": {
+          "tflop": 16.740205461504,
+          "gb": 9.116319744,
+          "ops": 60
+        },
+        "mid2": {
+          "tflop": 16.740205461504,
+          "gb": 9.116319744,
+          "ops": 60
+        },
+        "up0": {
+          "tflop": 14.28242300928,
+          "gb": 658.858791936,
+          "ops": 186
+        },
+        "norm_out": {
+          "tflop": 0.149786984448,
+          "gb": 25.749356544,
+          "ops": 6
+        },
+        "conv_out": {
+          "tflop": 0.094787076096,
+          "gb": 1.389640896,
+          "ops": 6
+        },
+        "conv_in": {
+          "tflop": 0.028991029248,
+          "gb": 0.160432128,
+          "ops": 6
+        },
+        "out": {
+          "tflop": 0.007021264896,
+          "gb": 2.340421632,
+          "ops": 6
+        }
+      },
+      "kinds": {
+        "norm": {
+          "tflop": 0.0,
+          "gb": 761.681412096,
+          "ops": 204
+        },
+        "ew": {
+          "tflop": 0.275704184832,
+          "gb": 378.93439488,
+          "ops": 240
+        },
+        "zq": {
+          "tflop": 9.012988870656,
+          "gb": 345.166577664,
+          "ops": 210
+        },
+        "conv": {
+          "tflop": 636.008785772544,
+          "gb": 302.252789952,
+          "ops": 300
+        },
+        "silu": {
+          "tflop": 0.422483853312,
+          "gb": 140.827951104,
+          "ops": 210
+        }
+      },
+      "causal_conv": {
+        "count": 228,
+        "out_elems_g": 24.413601792,
+        "extra_copy_gb": 97.654407168
+      },
+      "largest_tensor": {
+        "name": "s0.up1.spatial",
+        "in_elems_g": 1.711276032,
+        "bf16_gb": 3.422552064,
+        "shape_T_H_W_C": [
+          17,
+          512,
+          768,
+          256
+        ]
+      },
+      "largest_norm": {
+        "name": "s0.up0.b0.norm1",
+        "in_elems_g": 1.711276032,
+        "fp32_gb": 6.845104128
+      },
+      "segments": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "segment_progression": [
+        [
+          5,
+          9,
+          17
+        ],
+        [
+          4,
+          8,
+          16
+        ],
+        [
+          4,
+          8,
+          16
+        ],
+        [
+          4,
+          8,
+          16
+        ],
+        [
+          4,
+          8,
+          16
+        ],
+        [
+          3,
+          6,
+          12
+        ]
+      ]
+    },
+    "peak_tflops": 100.0,
+    "achievable_tflops": 73.0,
+    "peak_gbps": 768.0,
+    "free_gib_at_start": 45.80657958984375,
+    "total_gib": 47.90012741088867,
+    "backend_flags": {
+      "mudnn.allow_tf32": true,
+      "cudnn.benchmark": false,
+      "cudnn.deterministic": false,
+      "cudnn.allow_tf32": true,
+      "cudnn.enabled": true
+    },
+    "started_at": "2027-01-01T12:32:41",
+    "finished_at": "2027-01-01T12:33:35"
+  },
+  "arms": [
+    "profile",
+    "micro"
+  ],
+  "micro": {
+    "shapes": {
+      "up1_conv1": {
+        "in_C": 512,
+        "out_C": 256,
+        "T": 16,
+        "H": 256,
+        "W": 384,
+        "kernel": [
+          3,
+          3,
+          3
+        ],
+        "desc": "level1 block0 conv1，最大的一块",
+        "tflop": 11.132555231232,
+        "in_gib": 1.5,
+        "conv3d_s": 3.185671491548419,
+        "conv3d_tflops": 3.494571006698792,
+        "conv3d_peak_gib": null,
+        "conv2d_equiv_s": 0.07824768498539925,
+        "conv2d_equiv_tflops": 142.27328557144276,
+        "conv2d_speedup": 40.71266123902394,
+        "conv2d_max_abs": 0.0625
+      },
+      "up1_spatial": {
+        "in_C": 256,
+        "out_C": 256,
+        "T": 16,
+        "H": 512,
+        "W": 768,
+        "kernel": [
+          1,
+          3,
+          3
+        ],
+        "desc": "level1 upsample 的 3x3，kt=1",
+        "tflop": 7.421703487488,
+        "in_gib": 3.0,
+        "conv3d_s": 0.00565065024420619,
+        "conv3d_tflops": 1313.4246797698606,
+        "conv3d_peak_gib": null,
+        "conv2d_equiv_s": 0.0003923708572983742,
+        "conv2d_equiv_tflops": 18915.022228177986,
+        "conv2d_speedup": 14.401299533592054,
+        "conv2d_max_abs": 0.0
+      },
+      "up0_conv1": {
+        "in_C": 256,
+        "out_C": 16,
+        "T": 16,
+        "H": 512,
+        "W": 768,
+        "kernel": [
+          3,
+          3,
+          3
+        ],
+        "desc": "level0 block0 conv1，M=16 极瘦",
+        "tflop": 1.391569403904,
+        "in_gib": 3.0,
+        "conv3d_s": 0.01122278906404972,
+        "conv3d_tflops": 123.99497094368938,
+        "conv3d_peak_gib": null,
+        "conv2d_equiv_s": 0.0006780251860618591,
+        "conv2d_equiv_tflops": 2052.3860064647233,
+        "conv2d_speedup": 16.552171356988232,
+        "conv2d_max_abs": 10.1875
+      },
+      "up2_conv1": {
+        "in_C": 1024,
+        "out_C": 512,
+        "T": 8,
+        "H": 128,
+        "W": 192,
+        "kernel": [
+          3,
+          3,
+          3
+        ],
+        "desc": "level2 block0 conv1",
+        "tflop": 5.566277615616,
+        "in_gib": 0.375,
+        "conv3d_s": 0.00013836286962032318,
+        "conv3d_tflops": 40229.56181011735,
+        "conv3d_peak_gib": null,
+        "conv2d_equiv_s": 0.0004395386204123497,
+        "conv2d_equiv_tflops": 12663.91019381651,
+        "conv2d_speedup": 0.3147911541664283,
+        "conv2d_max_abs": 0.125
+      },
+      "mid_conv1": {
+        "in_C": 2048,
+        "out_C": 2048,
+        "T": 4,
+        "H": 32,
+        "W": 48,
+        "kernel": [
+          3,
+          3,
+          3
+        ],
+        "desc": "mid block1，通道最宽",
+        "tflop": 1.391569403904,
+        "in_gib": 0.0234375,
+        "conv3d_s": 0.00014343950897455215,
+        "conv3d_tflops": 9701.437308676794,
+        "conv3d_peak_gib": null,
+        "conv2d_equiv_s": 0.0004416396841406822,
+        "conv2d_equiv_tflops": 3150.915676003251,
+        "conv2d_speedup": 0.3247885417127963,
+        "conv2d_max_abs": 0.125
+      }
+    },
+    "norm": {
+      "level1": {
+        "shape": [
+          1,
+          256,
+          16,
+          256,
+          384
+        ],
+        "prod_s": 0.0002673668786883354,
+        "prod_peak_gib": null,
+        "slim_s": 0.0001471065916121006,
+        "slim_peak_gib": null,
+        "speedup": 1.8175044079149376,
+        "peak_ratio": null,
+        "max_abs": 0.03125,
+        "rel_l2": 0.0028076171875,
+        "slim_finite": true
+      },
+      "level0": {
+        "shape": [
+          1,
+          256,
+          16,
+          512,
+          768
+        ],
+        "prod_s": 0.00011123577132821083,
+        "prod_peak_gib": null,
+        "slim_s": 0.00011089816689491272,
+        "slim_peak_gib": null,
+        "speedup": 1.00304427424502,
+        "peak_ratio": null,
+        "max_abs": 0.03125,
+        "rel_l2": 0.0028076171875,
+        "slim_finite": true
+      }
+    },
+    "channels_last": {
+      "shape": [
+        1,
+        256,
+        16,
+        512,
+        768
+      ],
+      "contiguous_s": 0.00011964049190282822,
+      "channels_last_3d_s": 0.0001319744624197483,
+      "speedup": 0.9065427485683437,
+      "max_abs": 8.5,
+      "note": "MUSA 的 Norm/muDNN 入口可能插 Contiguous 拷贝，必须实测"
+    },
+    "conv2d_equivalent": {},
+    "zq_1x1": {
+      "up_first_s": 0.00014635873958468437,
+      "up_first_peak_gib": null,
+      "conv_first_s": 5.2138231694698334e-05,
+      "conv_first_peak_gib": null,
+      "speedup": 2.807128949859779,
+      "max_abs": 0.0
+    },
+    "copy_bandwidth_gbps": 186753.3011430869,
+    "gemm_4096_tflops": 7584.230269795273
+  },
+  "profile": {
+    "available": true,
+    "activities": [
+      "ProfilerActivity.CPU",
+      "ProfilerActivity.PrivateUse1",
+      "ProfilerActivity.PrivateUse1",
+      "ProfilerActivity.XPU"
+    ],
+    "top20_by_device_time": [
+      {
+        "op": "void musa::dnn::(anonymous namespace)::CopyLastContiguousKernel<8, short, true, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, short, 128>(musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, long, long, long, long, long, long)",
+        "count": 1608,
+        "self_device_ms": 13256.781421999995,
+        "self_device_pct": 15.315709316725954,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 8.244267053482583
+      },
+      {
+        "op": "void musa::dnn::(anonymous namespace)::CopyTransposeKernelAlign<8, short, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, short>(musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, long, long, long, long, long, long, long, long, long)",
+        "count": 1932,
+        "self_device_ms": 11550.111132999975,
+        "self_device_pct": 13.34397385441843,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 5.978318391821934
+      },
+      {
+        "op": "void musa::dnn::(anonymous namespace)::CopyGeneralOutContiguousKernel<4, short, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, short>(void*, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, long, long, long, long, long)",
+        "count": 1214,
+        "self_device_ms": 10988.917757000076,
+        "self_device_pct": 12.695620808254239,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 9.051826817957227
+      },
+      {
+        "op": "void musa::dnn::unary::kernel_unary<__mt_bfloat16, musa::dnn::unary::IdentityOp, float, __mt_bfloat16, __mt_bfloat16, 128>(__mt_bfloat16*, __mt_bfloat16 const*, unsigned long, float, float, void const*, void const*, musa::dnn::ParamType, musa::dnn::ParamType, float, float, float)",
+        "count": 762,
+        "self_device_ms": 5364.1016770000415,
+        "self_device_pct": 6.197207256804907,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 7.039503513123414
+      },
+      {
+        "op": "musa_asm_bf16mma_ndhwc_conv3d_KTRSC_128_128x32_ol",
+        "count": 323,
+        "self_device_ms": 4194.984626000052,
+        "self_device_pct": 4.846513122206863,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 12.98756850154815
+      },
+      {
+        "op": "void musa::dnn::(anonymous namespace)::KernelConcatNy<short, 2, 8, false, musa::dnn::FastDivmodU32, true>(short*, musa::dnn::(anonymous namespace)::ArrayInput<short>, musa::dnn::Array<musa::dnn::FastDivmodU32, 2>, musa::dnn::Array<int, 2>, long, long, long)",
+        "count": 610,
+        "self_device_ms": 4134.984907999972,
+        "self_device_pct": 4.777194770283994,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 6.778663783606512
+      },
+      {
+        "op": "void musa::dnn::(anonymous namespace)::Interpolate3d<__mt_bfloat16, (musa::dnn::OpDirection)0, musa::dnn::InterpolateOp<(musa::dnn::InterpolateImpl::Mode)0>, musa::dnn::FastDivmodU32, (musa::dnn::ChannelPos)1, 1>(__mt_bfloat16*, __mt_bfloat16 const*, int, long, int, int, int, int, int, float, float, float, musa::dnn::InterpolateOp<(musa::dnn::InterpolateImpl::Mode)0>, musa::dnn::FastDivmodU32, musa::dnn::FastDivmodU32, musa::dnn::FastDivmodU32)",
+        "count": 349,
+        "self_device_ms": 4082.261291999991,
+        "self_device_pct": 4.7162825811879046,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 11.697023759312295
+      },
+      {
+        "op": "void musa::dnn::(anonymous namespace)::CopyLastContiguousKernel<8, short, false, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, short, 128>(musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, long, long, long, long, long, long)",
+        "count": 672,
+        "self_device_ms": 4057.463258000016,
+        "self_device_pct": 4.687633132405441,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 6.037891752976215
+      },
+      {
+        "op": "musa_asm_bf16mma_ndhwc_conv3d_KTRSC_256_256x128_ol",
+        "count": 491,
+        "self_device_ms": 2180.7638619999975,
+        "self_device_pct": 2.5194611222437824,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 4.441474260692459
+      },
+      {
+        "op": "void musa::dnn::unary::kernel_unary<__mt_bfloat16, musa::dnn::unary::CastOp, float, float, __mt_bfloat16, 128>(float*, __mt_bfloat16 const*, unsigned long, float, float, void const*, void const*, musa::dnn::ParamType, musa::dnn::ParamType, float, float, float)",
+        "count": 210,
+        "self_device_ms": 2011.3174839999992,
+        "self_device_pct": 2.323697807785474,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 9.5777023047619
+      },
+      {
+        "op": "void musa::dnn::unary::kernel_unary<float, musa::dnn::unary::CastOp, float, __mt_bfloat16, float, 128>(__mt_bfloat16*, float const*, unsigned long, float, float, void const*, void const*, musa::dnn::ParamType, musa::dnn::ParamType, float, float, float)",
+        "count": 210,
+        "self_device_ms": 1960.027071,
+        "self_device_pct": 2.264441414303783,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 9.333462242857141
+      },
+      {
+        "op": "void musa::dnn::binary::kernel_binary_last_align_right_broadcast_one_dim<float, musa::dnn::binary::TrueDivOp, float, float, float, 4, 128>(float*, float*, float*, long, float, float, void const*, void const*, musa::dnn::ParamType, musa::dnn::ParamType, float, float, float, long, unsigned int, musa::dnn::FastDivmodU32, long, long)",
+        "count": 210,
+        "self_device_ms": 1956.0551409999991,
+        "self_device_pct": 2.2598525987104714,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 9.314548290476187
+      },
+      {
+        "op": "void musa::dnn::unary::kernel_unary<float, musa::dnn::unary::ClipOp, float, float, double, 128>(float*, float const*, unsigned long, float, float, void const*, void const*, musa::dnn::ParamType, musa::dnn::ParamType, float, float, float)",
+        "count": 210,
+        "self_device_ms": 1940.3568190000003,
+        "self_device_pct": 2.2417161499859457,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 9.239794376190478
+      },
+      {
+        "op": "void musa::dnn::unary::kernel_unary<__mt_bfloat16, musa::dnn::unary::MulOp, float, __mt_bfloat16, double, 128>(__mt_bfloat16*, __mt_bfloat16 const*, unsigned long, float, float, void const*, void const*, musa::dnn::ParamType, musa::dnn::ParamType, float, float, float)",
+        "count": 210,
+        "self_device_ms": 1917.102980000001,
+        "self_device_pct": 2.2148507271291655,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 9.129061809523813
+      },
+      {
+        "op": "void musa::dnn::binary::kernel_binary_mid_align_right_broadcast_one_dim<__mt_bfloat16, musa::dnn::binary::MulOp, float, __mt_bfloat16, __mt_bfloat16, 8, 128>(__mt_bfloat16*, __mt_bfloat16*, __mt_bfloat16*, long, float, float, void const*, void const*, musa::dnn::ParamType, musa::dnn::ParamType, float, float, float, musa::dnn::FastDivmodU32, long, long)",
+        "count": 210,
+        "self_device_ms": 1914.5897370000034,
+        "self_device_pct": 2.211947149103328,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 9.117093985714302
+      },
+      {
+        "op": "void musa::dnn::(anonymous namespace)::CopyTransposeKernel<short, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, 8, short, 128>(musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, long, long, long, long, long, long, long, long, long)",
+        "count": 536,
+        "self_device_ms": 1838.8112909999825,
+        "self_device_pct": 2.1243994544959857,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 3.430618080223848
+      },
+      {
+        "op": "void musa::dnn::binary::kernel_binary<__mt_bfloat16, musa::dnn::binary::AddOp, float, __mt_bfloat16, __mt_bfloat16, 128>(__mt_bfloat16*, __mt_bfloat16 const*, __mt_bfloat16 const*, long, float, float, void const*, void const*, musa::dnn::ParamType, musa::dnn::ParamType, float, float, float)",
+        "count": 348,
+        "self_device_ms": 1811.6123729999981,
+        "self_device_pct": 2.0929762373095038,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 5.205782681034477
+      },
+      {
+        "op": "void musa::dnn::reduce_abc::ReduceABCKernel<float, float, float, musa::dnn::ReduceType<float, (musa::dnn::ReduceImplType)0>, musa::dnn::ReduceOp<float, float, float, musa::dnn::ReduceType<float, (musa::dnn::ReduceImplType)0>, (musa::dnn::ReduceMode)10>, (musa::dnn::ReduceMode)10, 1, 4, musa::dnn::FastDivmodU32>(float*, float*, float*, float const*, long, long, long, musa::dnn::ReduceOp<float, float, float, musa::dnn::ReduceType<float, (musa::dnn::ReduceImplType)0>, (musa::dnn::ReduceMode)10>, musa::dnn::FastDivmodU32)",
+        "count": 78,
+        "self_device_ms": 1706.8476070000072,
+        "self_device_pct": 1.971940319795779,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 21.88266162820522
+      },
+      {
+        "op": "musa_asm_bf16mma_ndhwc_conv3d_KTRSC_512_256x256_ol",
+        "count": 393,
+        "self_device_ms": 1703.9657019999777,
+        "self_device_pct": 1.9686108223971404,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 4.335790590330732
+      },
+      {
+        "op": "void musa::dnn::(anonymous namespace)::CopyLastContiguousKernel<4, short, true, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, short, 128>(musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, musa::dnn::DeviceTensor<unsigned int, musa::dnn::FastDivmodU32>, long, long, long, long, long, long)",
+        "count": 166,
+        "self_device_ms": 1255.4932640000195,
+        "self_device_pct": 1.4504855491259065,
+        "self_cpu_ms": 0.0,
+        "avg_device_ms": 7.563212433735057
+      }
+    ],
+    "total_device_ms": 86556.75782200013,
+    "total_ops_counted": 76,
+    "buckets_pct": {
+      "conv": 11.225164043205968,
+      "norm": 0.0,
+      "interp": 4.7162825811879046,
+      "elementwise": 73.30916219446469,
+      "other": 10.749391181141446
+    },
+    "buckets_ms": {
+      "conv": 9716.138056000027,
+      "norm": 0.0,
+      "interp": 4082.261291999991,
+      "elementwise": 63454.03398200007,
+      "other": 9304.324492000042
+    },
+    "trace_path": "logs/vae_trace/vae_decode_trace.json"
+  }
+}

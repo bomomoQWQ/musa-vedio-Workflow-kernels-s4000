@@ -1,0 +1,498 @@
+{
+  "config": {
+    "modes": [
+      "full",
+      "copy_only",
+      "qk_only",
+      "sm_only",
+      "full_no_gather",
+      "full_smem_gather",
+      "full_2cta_256",
+      "full_fixed_ref"
+    ],
+    "full_variant": "v2",
+    "heads": 4,
+    "seq_len": 36864,
+    "dim": 64,
+    "block_M": 128,
+    "block_N": 64,
+    "warmup": 3,
+    "iters": 7,
+    "check_blocks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "check_head": 0,
+    "cycles_coef": 204800.0
+  },
+  "plan": [
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full",
+      "output": "attn"
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "copy_only",
+      "output": "copysum"
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "qk_only",
+      "output": "qksum"
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "sm_only",
+      "output": "pmass"
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "ramp",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full_no_gather",
+      "output": "attn"
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "smem",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full_smem_gather",
+      "output": "attn"
+    },
+    {
+      "threads": 256,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 2,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full_2cta_256",
+      "output": "attn"
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full_fixed_ref",
+      "output": "attn"
+    }
+  ],
+  "n_tiles": 239616,
+  "flops": 502511173632,
+  "results": [
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full",
+      "output": "attn",
+      "check": {
+        "status": "pass",
+        "samples": 4,
+        "detail": [
+          {
+            "qb": 0,
+            "finite": true,
+            "rel_l2": 0.002276364713907242,
+            "cos": 0.9999973773956299,
+            "max_abs": 0.0002662539482116699,
+            "ref_absmax": 0.08908921480178833,
+            "passed": true
+          },
+          {
+            "qb": 1,
+            "finite": true,
+            "rel_l2": 0.002285487251356244,
+            "cos": 0.9999974370002747,
+            "max_abs": 0.00019249692559242249,
+            "ref_absmax": 0.07032718509435654,
+            "passed": true
+          },
+          {
+            "qb": 2,
+            "finite": true,
+            "rel_l2": 0.002320241881534457,
+            "cos": 0.9999972581863403,
+            "max_abs": 0.00024162232875823975,
+            "ref_absmax": 0.07170724123716354,
+            "passed": true
+          },
+          {
+            "qb": 3,
+            "finite": true,
+            "rel_l2": 0.002297286642715335,
+            "cos": 0.9999973773956299,
+            "max_abs": 0.00025144219398498535,
+            "ref_absmax": 0.07739712297916412,
+            "passed": true
+          }
+        ],
+        "worst_rel_l2": 0.002320241881534457,
+        "worst_cos": 0.9999972581863403,
+        "tol_rel_l2": 0.02,
+        "tol_cos": 0.999,
+        "ref": "attn"
+      },
+      "status": "ok",
+      "seconds_median": 0.04486365523189306,
+      "seconds_min": 0.04466659761965275,
+      "seconds_max": 0.045098201371729374,
+      "iters": 7,
+      "tflops": 11.200852249657324,
+      "cycles_per_tile": 18284.322963573206,
+      "flops": 502511173632,
+      "n_tiles": 239616
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "copy_only",
+      "output": "copysum",
+      "status": "build_failed",
+      "error": "InternalError: Check failed: layout_map.count(buffer) != 0 (0 vs. 0) : The layout for fragment scores_max can not be inferred correctly."
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "qk_only",
+      "output": "qksum",
+      "status": "build_failed",
+      "error": "InternalError: Check failed: layout_map.count(buffer) != 0 (0 vs. 0) : The layout for fragment scores_max can not be inferred correctly."
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "sm_only",
+      "output": "pmass",
+      "check": {
+        "status": "pass",
+        "samples": 4,
+        "detail": [
+          {
+            "qb": 0,
+            "finite": true,
+            "rel_l2": 0.0017480315873399377,
+            "cos": 0.9999984502792358,
+            "max_abs": 6.1023980379104614e-05,
+            "ref_absmax": 0.02671431563794613,
+            "passed": true
+          },
+          {
+            "qb": 1,
+            "finite": true,
+            "rel_l2": 0.0017319184262305498,
+            "cos": 0.9999985098838806,
+            "max_abs": 6.098300218582153e-05,
+            "ref_absmax": 0.02630534954369068,
+            "passed": true
+          },
+          {
+            "qb": 2,
+            "finite": true,
+            "rel_l2": 0.0017420181538909674,
+            "cos": 0.9999984502792358,
+            "max_abs": 6.1027705669403076e-05,
+            "ref_absmax": 0.02664358541369438,
+            "passed": true
+          },
+          {
+            "qb": 3,
+            "finite": true,
+            "rel_l2": 0.0017110764747485518,
+            "cos": 0.9999984502792358,
+            "max_abs": 6.102211773395538e-05,
+            "ref_absmax": 0.024842847138643265,
+            "passed": true
+          }
+        ],
+        "worst_rel_l2": 0.0017480315873399377,
+        "worst_cos": 0.9999984502792358,
+        "tol_rel_l2": 0.02,
+        "tol_cos": 0.999,
+        "ref": "pmass"
+      },
+      "status": "ok",
+      "seconds_median": 0.03447429649531841,
+      "seconds_min": 0.03432327788323164,
+      "seconds_max": 0.03474971931427717,
+      "iters": 7,
+      "tflops": 14.576401108003486,
+      "cycles_per_tile": 14050.107326392806,
+      "flops": 502511173632,
+      "n_tiles": 239616
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "ramp",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full_no_gather",
+      "output": "attn",
+      "check": {
+        "status": "pass",
+        "samples": 4,
+        "detail": [
+          {
+            "qb": 0,
+            "finite": true,
+            "rel_l2": 0.0022761865984648466,
+            "cos": 0.9999974370002747,
+            "max_abs": 0.00023292750120162964,
+            "ref_absmax": 0.09698524326086044,
+            "passed": true
+          },
+          {
+            "qb": 1,
+            "finite": true,
+            "rel_l2": 0.002285487251356244,
+            "cos": 0.9999974370002747,
+            "max_abs": 0.00019249692559242249,
+            "ref_absmax": 0.07032718509435654,
+            "passed": true
+          },
+          {
+            "qb": 2,
+            "finite": true,
+            "rel_l2": 0.0023060524836182594,
+            "cos": 0.9999973177909851,
+            "max_abs": 0.00020669400691986084,
+            "ref_absmax": 0.09308912605047226,
+            "passed": true
+          },
+          {
+            "qb": 3,
+            "finite": true,
+            "rel_l2": 0.0022940444760024548,
+            "cos": 0.9999973773956299,
+            "max_abs": 0.00023601949214935303,
+            "ref_absmax": 0.07685024291276932,
+            "passed": true
+          }
+        ],
+        "worst_rel_l2": 0.0023060524836182594,
+        "worst_cos": 0.9999973177909851,
+        "tol_rel_l2": 0.02,
+        "tol_cos": 0.999,
+        "ref": "attn_ramp"
+      },
+      "status": "ok",
+      "seconds_median": 0.04365741088986397,
+      "seconds_min": 0.04333419166505337,
+      "seconds_max": 0.04404945578426123,
+      "iters": 7,
+      "tflops": 11.510329251995772,
+      "cycles_per_tile": 17792.714310452047,
+      "flops": 502511173632,
+      "n_tiles": 239616
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "smem",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full_smem_gather",
+      "output": "attn",
+      "check": {
+        "status": "pass",
+        "samples": 4,
+        "detail": [
+          {
+            "qb": 0,
+            "finite": true,
+            "rel_l2": 0.002276364713907242,
+            "cos": 0.9999973773956299,
+            "max_abs": 0.0002662539482116699,
+            "ref_absmax": 0.08908921480178833,
+            "passed": true
+          },
+          {
+            "qb": 1,
+            "finite": true,
+            "rel_l2": 0.002285487251356244,
+            "cos": 0.9999974370002747,
+            "max_abs": 0.00019249692559242249,
+            "ref_absmax": 0.07032718509435654,
+            "passed": true
+          },
+          {
+            "qb": 2,
+            "finite": true,
+            "rel_l2": 0.002320241881534457,
+            "cos": 0.9999972581863403,
+            "max_abs": 0.00024162232875823975,
+            "ref_absmax": 0.07170724123716354,
+            "passed": true
+          },
+          {
+            "qb": 3,
+            "finite": true,
+            "rel_l2": 0.002297286642715335,
+            "cos": 0.9999973773956299,
+            "max_abs": 0.00025144219398498535,
+            "ref_absmax": 0.07739712297916412,
+            "passed": true
+          }
+        ],
+        "worst_rel_l2": 0.002320241881534457,
+        "worst_cos": 0.9999972581863403,
+        "tol_rel_l2": 0.02,
+        "tol_cos": 0.999,
+        "ref": "attn"
+      },
+      "status": "ok",
+      "seconds_median": 0.04208767227828503,
+      "seconds_min": 0.041810604743659496,
+      "seconds_max": 0.042674316093325615,
+      "iters": 7,
+      "tflops": 11.939628552260627,
+      "cycles_per_tile": 17152.962431249467,
+      "flops": 502511173632,
+      "n_tiles": 239616
+    },
+    {
+      "threads": 256,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 2,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full_2cta_256",
+      "output": "attn",
+      "check": {
+        "status": "pass",
+        "samples": 4,
+        "detail": [
+          {
+            "qb": 0,
+            "finite": true,
+            "rel_l2": 0.002276364713907242,
+            "cos": 0.9999973773956299,
+            "max_abs": 0.0002662539482116699,
+            "ref_absmax": 0.08908921480178833,
+            "passed": true
+          },
+          {
+            "qb": 1,
+            "finite": true,
+            "rel_l2": 0.002285487251356244,
+            "cos": 0.9999974370002747,
+            "max_abs": 0.00019249692559242249,
+            "ref_absmax": 0.07032718509435654,
+            "passed": true
+          },
+          {
+            "qb": 2,
+            "finite": true,
+            "rel_l2": 0.002320241881534457,
+            "cos": 0.9999972581863403,
+            "max_abs": 0.00024162232875823975,
+            "ref_absmax": 0.07170724123716354,
+            "passed": true
+          },
+          {
+            "qb": 3,
+            "finite": true,
+            "rel_l2": 0.002297286642715335,
+            "cos": 0.9999973773956299,
+            "max_abs": 0.00025144219398498535,
+            "ref_absmax": 0.07739712297916412,
+            "passed": true
+          }
+        ],
+        "worst_rel_l2": 0.002320241881534457,
+        "worst_cos": 0.9999972581863403,
+        "tol_rel_l2": 0.02,
+        "tol_cos": 0.999,
+        "ref": "attn"
+      },
+      "status": "ok",
+      "seconds_median": 0.07603786699473858,
+      "seconds_min": 0.0753572266548872,
+      "seconds_max": 0.07654251996427774,
+      "iters": 7,
+      "tflops": 6.608696344240839,
+      "cycles_per_tile": 30989.470438972938,
+      "flops": 502511173632,
+      "n_tiles": 239616
+    },
+    {
+      "threads": 512,
+      "num_stages": 1,
+      "opt_layout": 2,
+      "gather_mode": "flat",
+      "min_blocks": 0,
+      "producer_threads": 0,
+      "q_in_fragment": true,
+      "mode": "full_fixed_ref",
+      "output": "attn",
+      "status": "build_failed",
+      "error": "InternalError: Check failed: layout_map.count(buffer) != 0 (0 vs. 0) : The layout for fragment scores_max can not be inferred correctly."
+    }
+  ]
+}

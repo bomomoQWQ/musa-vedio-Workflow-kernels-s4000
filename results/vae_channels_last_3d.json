@@ -1,0 +1,10 @@
+{
+  "baseline_s": 22.571,
+  "baseline_peak_gib": 22.39,
+  "cl3d_modules_converted": 241,
+  "channels_last_3d_s": 17.911,
+  "speedup": 1.26,
+  "peak_gib": 22.39,
+  "max_abs_diff": 0.0,
+  "rel_l2": 0.0
+}

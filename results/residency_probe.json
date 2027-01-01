@@ -1,0 +1,33 @@
+{
+  "iters": 3,
+  "arms": {
+    "A_transformer_only": {
+      "load_s": 2.24,
+      "forward_s": [
+        23.908,
+        13.701,
+        13.694
+      ],
+      "best_s": 13.694,
+      "peak_gib": 4.27
+    },
+    "B_transformer_plus_resident": {
+      "load_s": 6.74,
+      "forward_s": [
+        13.62,
+        13.764,
+        13.774
+      ],
+      "best_s": 13.62,
+      "peak_gib": 14.33
+    }
+  },
+  "verdict": {
+    "A_best_s": 13.694,
+    "B_best_s": 13.62,
+    "residency_ratio": 0.995,
+    "production_clean_tick_s": 25.0,
+    "A_vs_production_ratio": 1.826,
+    "reading": "A ~= 13.5 -> earlier isolated number reproduces; the gap is real"
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "segment_frames": 16,
+    "seconds": 17.874,
+    "peak_gib": 22.18,
+    "vs_ref_max_abs": 0.0,
+    "vs_ref_rel_l2": 0.0
+  },
+  {
+    "segment_frames": 24,
+    "seconds": 18.467,
+    "peak_gib": 30.85,
+    "vs_ref_max_abs": NaN,
+    "vs_ref_rel_l2": NaN
+  },
+  {
+    "segment_frames": 32,
+    "error": "OutOfMemoryError: MUSA out of memory. Tried to allocate 12.00 GiB. GPU 0 has a total capacity of 47.90 GiB of which 11.51 GiB is free. Of the allocated memory 25.58 GiB is allocated by PyTorch, and 8.46 GiB is reserved"
+  },
+  {
+    "segment_frames": 48,
+    "error": "OutOfMemoryError: MUSA out of memory. Tried to allocate 18.38 GiB. GPU 0 has a total capacity of 47.90 GiB of which 16.41 GiB is free. Of the allocated memory 19.22 GiB is allocated by PyTorch, and 9.92 GiB is reserved"
+  },
+  {
+    "segment_frames": 1000000,
+    "error": "OutOfMemoryError: MUSA out of memory. Tried to allocate 8.72 GiB. GPU 0 has a total capacity of 47.90 GiB of which 7.14 GiB is free. Of the allocated memory 36.42 GiB is allocated by PyTorch, and 1.99 GiB is reserved b"
+  }
+]

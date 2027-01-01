@@ -1,0 +1,8 @@
+{
+  "legacy_online": 0.3457,
+  "legacy_firstref": 0.3506,
+  "v2_firstref": 0.298,
+  "v2_vs_legacy_rel_l2": 0.003109539858996868,
+  "v2_vs_legacy_cos": 0.999995231628418,
+  "speedup_vs_legacy": 1.16
+}
